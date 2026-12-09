@@ -1,0 +1,65 @@
+{
+  "ensemble_name": "v5_DenseNet121_plus_v7_ConvNeXtTiny_Calibrated_Equal",
+  "classes": [
+    "CS1",
+    "CS2",
+    "CS3",
+    "CS4",
+    "CS5",
+    "CS6"
+  ],
+  "growth_phases": {
+    "CS1": "Pre-pubertal",
+    "CS2": "Pre-pubertal",
+    "CS3": "Circumpubertal",
+    "CS4": "Circumpubertal",
+    "CS5": "Post-pubertal",
+    "CS6": "Post-pubertal"
+  },
+  "cropper_path": "checkpoints/model1_c2_c4_cropper.pt",
+  "crop_padding": 0.05,
+  "tta": "horizontal_flip",
+  "blend_mode": "equal_arithmetic_after_temp_scaling",
+  "models": [
+    {
+      "name": "v5_DN_S1",
+      "arch": "densenet121",
+      "preprocess": "grayscale_pad_to_square_256x256",
+      "weight": 0.25,
+      "temperature": 1.4333,
+      "ckpt_path": "checkpoints/v5_DN_S1.pt"
+    },
+    {
+      "name": "v5_DN_S2",
+      "arch": "densenet121",
+      "preprocess": "grayscale_pad_to_square_256x256",
+      "weight": 0.25,
+      "temperature": 1.5126,
+      "ckpt_path": "checkpoints/v5_DN_S2.pt"
+    },
+    {
+      "name": "v7_CX_S1",
+      "arch": "convnext_tiny",
+      "preprocess": "grayscale_letterbox_320x224",
+      "weight": 0.25,
+      "temperature": 2.3822,
+      "ckpt_path": "checkpoints/v7_CX_S1.pt"
+    },
+    {
+      "name": "v7_CX_S2",
+      "arch": "convnext_tiny",
+      "preprocess": "grayscale_letterbox_320x224",
+      "weight": 0.25,
+      "temperature": 2.4152,
+      "ckpt_path": "checkpoints/v7_CX_S2.pt"
+    }
+  ],
+  "metrics": {
+    "aariz_test_150_exact_acc": 0.68,
+    "aariz_test_150_within_1_stage": 0.98,
+    "aariz_test_150_three_phase_acc": 0.8467,
+    "aariz_test_150_qwk": 0.837,
+    "v12_5fold_cv_1409_note": "70.90% (5-Fold CV on 1,409 non-test scans; separate from 150-image Aariz_Test)"
+  },
+  "disclaimer": "Educational / clinical decision-support prototype only; not a standalone medical diagnosis."
+}
