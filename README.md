@@ -19,6 +19,7 @@ Our AI-based cervical vertebral maturation (CVM) assessment model automatically 
 By utilizing computer vision and machine learning techniques, the model reduces the risk of human error and inter-observer variability that may occur during manual assessment. The generated prediction can support clinical decision-making, improve treatment planning, and help determine the optimal timing for orthodontic interventions.
 
 Tools and AI models used:
+
 Our system was built in Python using PyTorch and Google Colab for model training and evaluation, and deployed as a web application with FastAPI. The AI pipeline follows a two-stage architecture: in Stage 1, an Ultralytics YOLOv11 object detection model—trained on C2–C4 bounding boxes prepared using Roboflow solely for the cropping step—automatically isolates the cervical vertebrae from full lateral cephalometric X-rays. In Stage 2, a calibrated, equal-weighted dual-CNN ensemble combining DenseNet-121 (for fine bone edges and concavities) and ConvNeXt-Tiny (for overall vertebral morphology) classifies the cropped region into its exact 6-stage CVM class (CS1–CS6) and 3-phase clinical growth group.
 
 Data source (no real patient data):
